@@ -11,7 +11,7 @@
       --card: #1a212b;
       --text: #e6edf3;
       --muted: #9aa7b4;
-      --accent: #3fb8af;
+      --accent: #000080;
       --radius: 12px;
     }
 
@@ -54,6 +54,12 @@
     nav a { color: var(--muted); }
     nav a:hover { color: var(--accent); text-decoration: none; }
 
+    nav a.active {
+      color: var(--accent);
+      border-bottom: 2px solid var(--accent);
+      padding-bottom: 2px;
+    }
+
     section {
       padding: 5rem 5%;
       max-width: 1100px;
@@ -86,7 +92,7 @@
     .hero .greeting { color: var(--accent); font-weight: 600; }
 
     .hero h1 {
-      font-size: clamp(2.5rem, 6vw, 4rem);
+      font-size: clamp(2rem, 4.5vw, 3.2rem);
       line-height: 1.1;
       margin: 0.5rem 0 1rem;
     }
@@ -102,12 +108,20 @@
       margin-top: 2rem;
       padding: 0.8rem 1.6rem;
       background: var(--accent);
-      color: #0b1114;
+      color: #ffffff;
       font-weight: 600;
       border-radius: 999px;
     }
 
     .btn:hover { text-decoration: none; opacity: 0.9; }
+
+    .next-btn {
+      display: inline-block;
+      justify-self: start;
+      margin-top: 1.5rem;
+      padding: 0.5rem 1.2rem;
+      font-size: 0.95rem;
+    }
 
     /* About */
     .about {
@@ -203,6 +217,9 @@
       border-top: 1px solid #222b36;
     }
 
+    #education .card + .card { margin-top: 1.25rem; }
+
+    #education .meta,
     #experience .meta {
       color: var(--accent);
       font-size: 0.9rem;
@@ -216,6 +233,69 @@
 
     #experience li { margin-bottom: 0.4rem; }
 
+    /* Hero text slides in from the left */
+    .hero .role,
+    .hero .btn {
+      opacity: 0;
+      animation: slideInLeft 0.8s ease-out forwards;
+    }
+
+    .hero .role { animation-delay: 1.2s; }
+    .hero .btn { animation-delay: 1.4s; }
+
+    .letter {
+      display: inline-block;
+      opacity: 0;
+      transform: translateY(24px) scale(0.6);
+      animation: letterPop 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+      animation-delay: var(--d);
+    }
+
+    .word {
+      display: inline-block;
+      white-space: nowrap;
+    }
+
+    @keyframes letterPop {
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes slideInLeft {
+      from { opacity: 0; transform: translateX(-60px); }
+      to   { opacity: 1; transform: translateX(0); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .letter, .hero .role, .hero .btn {
+        opacity: 1;
+        animation: none;
+      }
+    }
+
+    /* Star dust background */
+    #stardust {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .star {
+      position: absolute;
+      top: -10px;
+      border-radius: 50%;
+      background: #ffffff;
+      animation-name: fall;
+      animation-timing-function: linear;
+      animation-iteration-count: infinite;
+    }
+
+    @keyframes fall {
+      from { transform: translateY(0); }
+      to   { transform: translateY(110vh); }
+    }
+
     /* Project detail dialog */
     dialog {
       background: var(--card);
@@ -223,11 +303,34 @@
       border: 1px solid var(--accent);
       border-radius: var(--radius);
       max-width: 680px;
+      margin: auto;
       width: calc(100% - 2rem);
       padding: 2rem;
     }
 
     dialog::backdrop { background: rgba(0, 0, 0, 0.7); }
+
+    dialog[open] {
+      animation: popIn 0.3s ease-out;
+    }
+
+    dialog[open]::backdrop {
+      animation: fadeIn 0.3s ease-out;
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(20px) scale(0.92); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      dialog[open], dialog[open]::backdrop { animation: none; }
+    }
 
     dialog h3 { font-size: 1.6rem; margin-bottom: 0.5rem; }
     dialog h4 { color: var(--accent); margin: 1.5rem 0 0.5rem; }
@@ -253,6 +356,14 @@
 
     .skills-cols h4 { margin-top: 0.5rem; }
 
+    dialog .year-label {
+      list-style: none;
+      margin-left: -1.2rem;
+      margin-top: 0.75rem;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
     @media (max-width: 640px) {
       .skills-cols { grid-template-columns: 1fr; }
     }
@@ -275,14 +386,41 @@
       nav ul { gap: 1rem; flex-wrap: wrap; justify-content: center; }
       section { padding: 3.5rem 5%; }
     }
+    /* Light mode: follows the visitor's system setting */
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg: #ffffff;
+        --card: #f4f6f8;
+        --text: #1a2330;
+        --muted: #4f5b67;
+        --accent: #000878;
+      }
+
+      nav {
+        background: rgba(255, 255, 255, 0.92);
+        border-bottom-color: #e2e8f0;
+      }
+
+      .card { border-color: #dde3ea; }
+      .card:hover { border-color: var(--accent); }
+
+      .tags span { background: #e6e8f4; }
+
+      footer { border-top-color: #e2e8f0; }
+
+      .star { background: #8a96a3; }
+    }
   </style>
 </head>
 <body>
+  <div id="stardust" aria-hidden="true"></div>
 
   <nav>
     <div class="logo">Hafiz Yussof</div>
     <ul>
       <li><a href="#about">About</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#education">Education</a></li>
       <li><a href="#projects">Projects</a></li>
       <li><a href="#skills">Skills</a></li>
       <li><a href="#contact">Contact</a></li>
@@ -294,7 +432,7 @@
       <p class="greeting">Hello, I'm</p>
       <h1>Awangku Muhammad Hafizuddin Bin Pengiran Md Yussof</h1>
       <p class="role">Engineering Ideas into Reality</p>
-      <a href="#projects" class="btn">View my projects</a>
+      <a href="#about" class="btn">Next →</a>
     </section>
   </header>
 
@@ -303,6 +441,7 @@
     <p>I am a recent Mechanical Engineering graduate from Universiti Teknologi Brunei (UTB), achieving Upper Second Class Honours. My educational background includes O Level, A Level, SPUB and STPUB qualifications, providing me with a diverse learning experience and a broad academic foundation. Throughout my education, I have developed an interest in understanding how things work, exploring new ideas and applying knowledge to practical situations.</p>
     <p>During my university studies, I developed technical knowledge in mechanical engineering, including engineering design, thermodynamics, fluid mechanics and manufacturing processes. I gained practical experience through projects such as the development of an AI-powered smart waste-sorting machine, where I contributed to designing and developing a functional prototype. I also completed an internship with the Department of Electrical Services (DES), gaining exposure to power generation, transmission and distribution systems. These experiences strengthened my technical understanding, teamwork and problem-solving abilities.</p>
     <p>I consider myself a curious, adaptable and motivated individual who enjoys learning, exploring new challenges and continuously improving. I value teamwork, effective communication and the willingness to learn from others. As I begin my professional career, I am eager to apply my engineering knowledge, gain practical industry experience and develop into a well-rounded engineering professional who can contribute positively to an organisation.</p>
+    <a href="#experience" class="btn next-btn">Next →</a>
   </section>
 
   <section id="experience">
@@ -322,6 +461,30 @@
       </ul>
       <button type="button" class="details-btn" data-project="internship">View details →</button>
     </article>
+    <a href="#education" class="btn next-btn">Next →</a>
+  </section>
+
+  <section id="education">
+    <h2>Education</h2>
+    <article class="card">
+      <h3>Bachelor of Engineering (Honours) in Mechanical Engineering</h3>
+      <p class="meta">Universiti Teknologi Brunei (UTB) &middot; 2022 to 2026</p>
+      <p>Upper Second Class Honours</p>
+      <button type="button" class="details-btn" data-project="eduDegree">View details →</button>
+    </article>
+    <article class="card">
+      <h3>A Level and STPUB</h3>
+      <p class="meta">Sekolah Menengah Arab Laki-Laki Hassanal Bolkiah &middot; 2020 to 2021</p>
+      <p>Cambridge GCE A Level (3 A Levels, 300 Taarif Points) and Sijil Tinggi Pelajaran Ugama Brunei (Mumtaz, Excellent)</p>
+      <button type="button" class="details-btn" data-project="eduAlevel">View details →</button>
+    </article>
+    <article class="card">
+      <h3>O Level and SPUB</h3>
+      <p class="meta">Sekolah Ugama Arab Menengah Perempuan Raja Isteri Pengiran Anak Damit (SUAMPRIPAD) &middot; 2017 to 2019</p>
+      <p>Cambridge GCE O Level (8 O Levels) and Sijil Pelajaran Ugama Brunei (SPUB), 7 subjects, aggregate 13</p>
+      <button type="button" class="details-btn" data-project="eduOlevel">View details →</button>
+    </article>
+    <a href="#projects" class="btn next-btn">Next →</a>
   </section>
 
   <section id="projects">
@@ -348,6 +511,7 @@
 
 
     </div>
+    <a href="#skills" class="btn next-btn">Next →</a>
   </section>
 
   <section class="skills" id="skills">
@@ -397,7 +561,6 @@
     <div class="contact-links">
       <a href="mailto:Hafizpmy.akh@gmail.com">Email</a>
       <a href="https://www.linkedin.com/in/hafizuddin-yussof-8509b92aa/" target="_blank" rel="noopener">LinkedIn</a>
-      <a href="#">GitHub</a>
       <a href="Hafiz_CV.pdf" download>Download CV</a>
     </div>
   </section>
@@ -412,8 +575,12 @@
     <p id="dlg-summary"></p>
     <h4 id="dlg-tools-head">Tools</h4>
     <p id="dlg-tools"></p>
-    <h4>Key achievements</h4>
+    <h4 id="dlg-ach-head">Key achievements</h4>
     <ul id="dlg-achievements"></ul>
+    <div id="dlg-modules" hidden>
+      <h4>Modules studied</h4>
+      <ul id="dlg-module-list"></ul>
+    </div>
     <div id="dlg-skills" hidden>
       <div class="skills-cols">
         <div>
@@ -429,6 +596,66 @@
   </dialog>
 
   <script>
+    // Highlight the menu item for the section currently in view
+    const navLinks = document.querySelectorAll("nav a[href^='#']");
+    const sectionObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          navLinks.forEach(link => {
+            link.classList.toggle("active", link.getAttribute("href") === "#" + entry.target.id);
+          });
+        }
+      });
+    }, { rootMargin: "-45% 0px -50% 0px" });
+    document.querySelectorAll("section[id]").forEach(s => sectionObserver.observe(s));
+
+    // Letter-by-letter reveal for the hero greeting and name
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      const splitLetters = (el, start, step) => {
+        const text = el.textContent;
+        el.textContent = "";
+        el.setAttribute("aria-label", text);
+        let i = 0;
+        text.split(" ").forEach((word, w, words) => {
+          const wordSpan = document.createElement("span");
+          wordSpan.className = "word";
+          [...word].forEach(ch => {
+            const span = document.createElement("span");
+            span.className = "letter";
+            span.setAttribute("aria-hidden", "true");
+            span.textContent = ch;
+            span.style.setProperty("--d", (start + i * step) + "s");
+            wordSpan.appendChild(span);
+            i++;
+          });
+          el.appendChild(wordSpan);
+          if (w < words.length - 1) {
+            el.appendChild(document.createTextNode(" "));
+            i++;
+          }
+        });
+      };
+      splitLetters(document.querySelector(".hero .greeting"), 0.1, 0.05);
+      splitLetters(document.querySelector(".hero h1"), 0.6, 0.06);
+    }
+
+    // Star dust background
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      const field = document.getElementById("stardust");
+      for (let i = 0; i < 70; i++) {
+        const star = document.createElement("span");
+        star.className = "star";
+        const size = Math.random() * 2.5 + 1;
+        star.style.left = (Math.random() * 100) + "%";
+        star.style.width = size + "px";
+        star.style.height = size + "px";
+        star.style.opacity = (Math.random() * 0.5 + 0.3).toFixed(2);
+        star.style.animationDuration = (Math.random() * 10 + 8) + "s";
+        star.style.animationDelay = (Math.random() * -18) + "s";
+        field.appendChild(star);
+      }
+    }
+
     const projects = {
       cfd: {
         title: "CFD Simulation of a Gyroid Lattice Heat Exchanger",
@@ -508,6 +735,35 @@
           "Reviewed method statements and job hazard analysis for the Temburong substation project.",
           "Visited gas-insulated switchgear, relay rooms and protection panels."
         ]
+      },
+      eduDegree: {
+        title: "Bachelor of Engineering (Honours) in Mechanical Engineering",
+        summary: "Bachelor of Engineering (Honours) in Mechanical Engineering at Universiti Teknologi Brunei (UTB), 2022 to 2026, graduating with Upper Second Class Honours.",
+        tools: "",
+        modules: [
+          { year: "Year 1", items: ["Design, Drafting & Manufacture", "Engineering Mathematics 1", "Effective Communication", "Measurement and Instrumentation", "Electrical Principles", "Engineering Statics", "Engineering Materials", "Engineering Mathematics 2", "Technical Communication", "Melayu Islam Beraja", "Computing for Engineers"] },
+          { year: "Year 2", items: ["Engineering Thermodynamics 1", "Fluid Mechanics 1", "Mechanics of Materials", "Entrepreneurship", "Engineering Mathematics 3", "Engineering Hydrology", "Engineering Dynamics", "Design and Manufacture", "Modelling and Simulation", "Engineering Management", "Professional Ethics", "Turkish Language for Beginners"] },
+          { year: "Year 3", items: ["Engineering Thermodynamics 2", "Fluid Mechanics 2", "Manufacturing Engineering", "Mechanics of Machines", "Operations Research", "Group Design Project", "Heat Transfer", "Design of Machine Elements", "Mechanical Vibrations", "Industrial Automation and Control Systems", "Manufacturing Planning and Scheduling"] },
+          { year: "Year 4", items: ["Advanced Engineering Materials", "Heating, Ventilation and Air Conditioning", "Computer Aided Manufacturing", "Finite Element Analysis", "Sustainable Design and Manufacturing", "Final Year Project", "Power Plant Engineering", "Renewable Energy", "Joining Technology"] }
+        ]
+      },
+      eduAlevel: {
+        title: "A Level and STPUB",
+        summary: "Sekolah Menengah Arab Laki-Laki Hassanal Bolkiah, 2020 to 2021.",
+        tools: "",
+        modules: [
+          { year: "A Level", items: ["Physics", "Mathematics", "Chemistry", "English General Paper"] },
+          { year: "STPUB", items: ["Fiqh: Transactions, Family Law, Inheritance, Principles of Fiqh, History of Legislation", "Quran and Hadith: Quran Recitation (Oral), Quran (Written), Hadith, Hadith Terminology", "Arabic Language: Grammar (Nahw), Morphology (Sarf), Composition (Insha'), Rhetoric (Balaghah)", "Malay Language", "English Language"] }
+        ]
+      },
+      eduOlevel: {
+        title: "O Level and SPUB",
+        summary: "Sekolah Ugama Arab Menengah Perempuan Raja Isteri Pengiran Anak Damit (SUAMPRIPAD), 2017 to 2019.",
+        tools: "",
+        modules: [
+          { year: "O Level", items: ["English Language", "Bahasa Melayu", "Geography", "Mathematics", "Additional Mathematics", "Physics", "Chemistry", "Biology"] },
+          { year: "SPUB", items: ["Quran", "Arabic Language", "Balaghah (Rhetoric)", "Islamic Fiqh", "Tawhid (Islamic Creed)", "Tafsir (Quranic Exegesis)", "Hadith"] }
+        ]
       }
     };
 
@@ -531,7 +787,8 @@
         document.getElementById("dlg-tools").hidden = !p.tools;
         document.getElementById("dlg-tools-head").hidden = !p.tools;
         const list = document.getElementById("dlg-achievements");
-        list.replaceChildren(...p.achievements.map(text => {
+        document.getElementById("dlg-ach-head").hidden = !p.achievements;
+        list.replaceChildren(...(p.achievements || []).map(text => {
           const li = document.createElement("li");
           li.textContent = text;
           return li;
@@ -541,6 +798,23 @@
         if (p.skills) {
           fillList("dlg-tech", p.skills.technical);
           fillList("dlg-prof", p.skills.professional);
+        }
+        const modulesBox = document.getElementById("dlg-modules");
+        modulesBox.hidden = !p.modules;
+        if (p.modules) {
+          const moduleList = document.getElementById("dlg-module-list");
+          moduleList.replaceChildren();
+          p.modules.forEach(group => {
+            const heading = document.createElement("li");
+            heading.className = "year-label";
+            heading.textContent = group.year;
+            moduleList.appendChild(heading);
+            group.items.forEach(text => {
+              const li = document.createElement("li");
+              li.textContent = text;
+              moduleList.appendChild(li);
+            });
+          });
         }
         dialog.showModal();
       });
