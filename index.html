@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Awangku Muhammad Hafizuddin Bin Pengiran Md Yussof | Portfolio</title>
+  <meta name="description" content="Portfolio of Awangku Muhammad Hafizuddin Bin Pengiran Md Yussof, Mechanical Engineer.">
+  <style>
+    :root {
+      --bg: #0f1419;
+      --card: #1a212b;
+      --text: #e6edf3;
+      --muted: #9aa7b4;
+      --accent: #3fb8af;
+      --radius: 12px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* Navigation */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 5%;
+      background: rgba(15, 20, 25, 0.9);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid #222b36;
+    }
+
+    .logo { font-weight: 700; color: var(--text); }
+
+    nav ul {
+      display: flex;
+      gap: 1.5rem;
+      list-style: none;
+    }
+
+    nav a { color: var(--muted); }
+    nav a:hover { color: var(--accent); text-decoration: none; }
+
+    section {
+      padding: 5rem 5%;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    h2 {
+      font-size: 2rem;
+      margin-bottom: 2rem;
+    }
+
+    h2::after {
+      content: "";
+      display: block;
+      width: 48px;
+      height: 3px;
+      background: var(--accent);
+      margin-top: 0.5rem;
+      border-radius: 2px;
+    }
+
+    /* Hero */
+    .hero {
+      min-height: 80vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .hero .greeting { color: var(--accent); font-weight: 600; }
+
+    .hero h1 {
+      font-size: clamp(2.5rem, 6vw, 4rem);
+      line-height: 1.1;
+      margin: 0.5rem 0 1rem;
+    }
+
+    .hero p.role {
+      font-size: 1.25rem;
+      color: var(--muted);
+      max-width: 620px;
+    }
+
+    .btn {
+      display: inline-block;
+      margin-top: 2rem;
+      padding: 0.8rem 1.6rem;
+      background: var(--accent);
+      color: #0b1114;
+      font-weight: 600;
+      border-radius: 999px;
+    }
+
+    .btn:hover { text-decoration: none; opacity: 0.9; }
+
+    /* About */
+    .about {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+    }
+
+    .about p {
+      color: var(--muted);
+      margin-bottom: 0;
+    }
+
+    /* Projects */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid #242e3a;
+      border-radius: var(--radius);
+      padding: 1.75rem;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent);
+    }
+
+    .card h3 { margin-bottom: 0.5rem; }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.95rem;
+      flex-grow: 1;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin: 1rem 0;
+    }
+
+    .tags span {
+      font-size: 0.75rem;
+      padding: 0.25rem 0.6rem;
+      border-radius: 6px;
+      background: #232d39;
+      color: var(--accent);
+    }
+
+    .card a.link { font-weight: 600; }
+
+    /* Skills */
+    .skills {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .skills h3 { color: var(--accent); margin-bottom: 0.75rem; }
+
+    .skills ul { list-style: none; color: var(--muted); }
+    .skills li { margin-bottom: 0.4rem; }
+
+    /* Contact */
+    .contact p { color: var(--muted); margin-bottom: 1.5rem; }
+
+    .contact-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .contact-links a {
+      padding: 0.7rem 1.2rem;
+      border: 1px solid var(--accent);
+      border-radius: 999px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem;
+      color: var(--muted);
+      font-size: 0.9rem;
+      border-top: 1px solid #222b36;
+    }
+
+    #experience .meta {
+      color: var(--accent);
+      font-size: 0.9rem;
+      margin-bottom: 1rem;
+    }
+
+    #experience ul {
+      color: var(--muted);
+      padding-left: 1.2rem;
+    }
+
+    #experience li { margin-bottom: 0.4rem; }
+
+    /* Project detail dialog */
+    dialog {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--accent);
+      border-radius: var(--radius);
+      max-width: 680px;
+      width: calc(100% - 2rem);
+      padding: 2rem;
+    }
+
+    dialog::backdrop { background: rgba(0, 0, 0, 0.7); }
+
+    dialog h3 { font-size: 1.6rem; margin-bottom: 0.5rem; }
+    dialog h4 { color: var(--accent); margin: 1.5rem 0 0.5rem; }
+    dialog p, dialog li { color: var(--muted); }
+    dialog ul { padding-left: 1.2rem; }
+
+    .close-btn {
+      float: right;
+      background: none;
+      border: 1px solid var(--muted);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 0.3rem 0.9rem;
+      cursor: pointer;
+    }
+
+    .skills-cols {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      align-items: start;
+    }
+
+    .skills-cols h4 { margin-top: 0.5rem; }
+
+    @media (max-width: 640px) {
+      .skills-cols { grid-template-columns: 1fr; }
+    }
+
+    .details-btn {
+      background: none;
+      border: none;
+      color: var(--accent);
+      font-family: inherit;
+      font-size: inherit;
+      font-weight: 600;
+      padding: 0;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    /* Mobile */
+    @media (max-width: 640px) {
+      nav { flex-direction: column; gap: 0.75rem; }
+      nav ul { gap: 1rem; flex-wrap: wrap; justify-content: center; }
+      section { padding: 3.5rem 5%; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="logo">Hafiz Yussof</div>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <header class="hero" id="home">
+    <section>
+      <p class="greeting">Hello, I'm</p>
+      <h1>Awangku Muhammad Hafizuddin Bin Pengiran Md Yussof</h1>
+      <p class="role">Engineering Ideas into Reality</p>
+      <a href="#projects" class="btn">View my projects</a>
+    </section>
+  </header>
+
+  <section class="about" id="about">
+    <h2>About Me</h2>
+    <p>I am a recent Mechanical Engineering graduate from Universiti Teknologi Brunei (UTB), achieving Upper Second Class Honours. My educational background includes O Level, A Level, SPUB and STPUB qualifications, providing me with a diverse learning experience and a broad academic foundation. Throughout my education, I have developed an interest in understanding how things work, exploring new ideas and applying knowledge to practical situations.</p>
+    <p>During my university studies, I developed technical knowledge in mechanical engineering, including engineering design, thermodynamics, fluid mechanics and manufacturing processes. I gained practical experience through projects such as the development of an AI-powered smart waste-sorting machine, where I contributed to designing and developing a functional prototype. I also completed an internship with the Department of Electrical Services (DES), gaining exposure to power generation, transmission and distribution systems. These experiences strengthened my technical understanding, teamwork and problem-solving abilities.</p>
+    <p>I consider myself a curious, adaptable and motivated individual who enjoys learning, exploring new challenges and continuously improving. I value teamwork, effective communication and the willingness to learn from others. As I begin my professional career, I am eager to apply my engineering knowledge, gain practical industry experience and develop into a well-rounded engineering professional who can contribute positively to an organisation.</p>
+  </section>
+
+  <section id="experience">
+    <h2>Experience</h2>
+    <article class="card">
+      <h3>Engineering Intern</h3>
+      <p class="meta">Department of Electrical Services (DES) / Jabatan Perkhidmatan Elektrik (JPE) &middot; May 2025 to July 2025</p>
+      <ul>
+        <li>Assisted engineers at Gadong Power Stations 1 and 2 with technical and operational activities.</li>
+        <li>Completed rotations across 11 kV Distribution, the Distribution Network Control Centre (DNCC), GENSET, SCADA and Transmission.</li>
+        <li>Carried out cable testing with a megger during fault investigations at several main intake stations.</li>
+        <li>Observed SCADA panel tests and learned how remote monitoring covers the 66 kV and 11 kV networks.</li>
+        <li>Inspected 66 kV lattice towers and monopoles, and checked earthing resistance on tower sites.</li>
+        <li>Reviewed method statements and job hazard analysis for the Temburong substation project.</li>
+        <li>Prepared and reviewed technical documentation, meeting minutes and reports.</li>
+        <li>Gained exposure to power generation and distribution systems, including gas turbines and project meetings.</li>
+      </ul>
+      <button type="button" class="details-btn" data-project="internship">View details →</button>
+    </article>
+  </section>
+
+  <section id="projects">
+    <h2>Projects</h2>
+    <div class="grid">
+
+      <article class="card">
+        <h3>CFD Simulation of a Gyroid Lattice Heat Exchanger</h3>
+        <p>Conducted a Computational Fluid Dynamics (CFD) simulation of a TPMS gyroid lattice heat exchanger using ANSYS Fluent to investigate heat transfer and fluid flow performance. The project focused on evaluating the thermal and hydraulic characteristics of the gyroid structure for a targeted 5 kW heat duty using hot oil and cold water.</p>
+        <div class="tags">
+          <span>CFD</span><span>Simulation</span><span>Analysis</span>
+        </div>
+        <button type="button" class="details-btn" data-project="cfd">View details →</button>
+      </article>
+
+      <article class="card">
+        <h3>AI Smart Trash Machine</h3>
+        <p>Collaborated in designing and developing an AI-powered smart waste-sorting machine that integrates mechanical engineering and artificial intelligence to automate waste identification and sorting. The project involved 3D modelling, mechanical design, component integration and prototype development, resulting in a functional working system. The project received an A grade and was recognised as the highest-scoring project in the module.</p>
+        <div class="tags">
+          <span>AI</span><span>SolidWorks</span><span>Prototype</span>
+        </div>
+        <button type="button" class="details-btn" data-project="group">View details →</button>
+      </article>
+
+
+    </div>
+  </section>
+
+  <section class="skills" id="skills">
+    <div>
+      <h3>Technical</h3>
+      <ul>
+        <li>ANSYS Fluent</li>
+        <li>Computational Fluid Dynamics (CFD)</li>
+        <li>3D CAD Modelling</li>
+        <li>SolidWorks</li>
+        <li>AutoCAD</li>
+        <li>nTopology</li>
+        <li>Heat Transfer Analysis</li>
+        <li>Thermal Analysis</li>
+        <li>Fluid Mechanics</li>
+        <li>Mesh Generation</li>
+        <li>Mechanical Design</li>
+        <li>Prototype Development</li>
+        <li>System Integration</li>
+        <li>Engineering Testing</li>
+        <li>Non-Destructive Testing (NDT)</li>
+        <li>Destructive Testing (DT)</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Professional &amp; Transferable</h3>
+      <ul>
+        <li>Problem-Solving</li>
+        <li>Critical Thinking</li>
+        <li>Analytical Thinking</li>
+        <li>Independent Learning</li>
+        <li>Research</li>
+        <li>Time Management</li>
+        <li>Adaptability</li>
+        <li>Teamwork</li>
+        <li>Leadership</li>
+        <li>Project Management</li>
+        <li>Communication</li>
+        <li>Creative Thinking</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <h2>Contact</h2>
+    <p>Open to graduate roles, collaborations and interesting projects. Feel free to get in touch.</p>
+    <div class="contact-links">
+      <a href="mailto:Hafizpmy.akh@gmail.com">Email</a>
+      <a href="https://www.linkedin.com/in/hafizuddin-yussof-8509b92aa/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="#">GitHub</a>
+      <a href="Hafiz_CV.pdf" download>Download CV</a>
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2026 Awangku Muhammad Hafizuddin Bin Pengiran Md Yussof. Built with HTML, CSS and JavaScript.</p>
+  </footer>
+
+  <dialog id="project-dialog">
+    <button class="close-btn" id="close-dialog" type="button">Close</button>
+    <h3 id="dlg-title"></h3>
+    <p id="dlg-summary"></p>
+    <h4 id="dlg-tools-head">Tools</h4>
+    <p id="dlg-tools"></p>
+    <h4>Key achievements</h4>
+    <ul id="dlg-achievements"></ul>
+    <div id="dlg-skills" hidden>
+      <div class="skills-cols">
+        <div>
+          <h4>Technical skills</h4>
+          <ul id="dlg-tech"></ul>
+        </div>
+        <div>
+          <h4>Professional &amp; transferable skills</h4>
+          <ul id="dlg-prof"></ul>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <script>
+    const projects = {
+      cfd: {
+        title: "CFD Simulation of a Gyroid Lattice Heat Exchanger",
+        summary: "Conducted a Computational Fluid Dynamics (CFD) simulation of a TPMS gyroid lattice heat exchanger using ANSYS Fluent to investigate heat transfer and fluid flow performance. The project focused on evaluating the thermal and hydraulic characteristics of the gyroid structure for a targeted 5 kW heat duty using hot oil and cold water. Supervised by Dr Naseem Uddin.",
+        tools: "ANSYS 2025 R1 (Fluent), nTopology",
+        skills: {
+          technical: [
+            "ANSYS Fluent",
+            "Computational Fluid Dynamics",
+            "3D Modelling",
+            "Heat Transfer Analysis",
+            "Fluid Mechanics",
+            "Mesh Generation",
+            "Thermal Analysis"
+          ],
+          professional: [
+            "Problem-Solving",
+            "Critical Thinking",
+            "Independent Learning",
+            "Research",
+            "Time Management",
+            "Adaptability",
+            "Analytical Thinking"
+          ]
+        },
+        achievements: [
+          "Developed a 3D TPMS gyroid lattice heat exchanger model for a targeted 5 kW heat duty.",
+          "Successfully applied ANSYS Fluent for CFD-based thermal and fluid flow analysis.",
+          "Implemented the SST k–ω turbulence model to investigate flow characteristics.",
+          "Selected a suitable computational mesh of approximately 2.20 million elements.",
+          "Gained practical experience in numerical simulation, thermal analysis and engineering problem-solving."
+        ]
+      },
+      group: {
+        title: "AI Smart Trash Machine",
+        summary: "Collaborated in designing and developing an AI-powered smart waste-sorting machine that integrates mechanical engineering and artificial intelligence to automate waste identification and sorting. The project involved 3D modelling, mechanical design, component integration and prototype development, resulting in a functional working system. The project received an A grade and was recognised as the highest-scoring project in the module.",
+        tools: "SolidWorks, AutoCAD",
+        skills: {
+          technical: [
+            "SolidWorks",
+            "3D CAD Modelling",
+            "Mechanical Design",
+            "Prototype Development",
+            "System Integration",
+            "Engineering Testing"
+          ],
+          professional: [
+            "Teamwork",
+            "Leadership",
+            "Project Management",
+            "Problem-Solving",
+            "Critical Thinking",
+            "Communication",
+            "Adaptability",
+            "Creative Thinking"
+          ]
+        },
+        achievements: [
+          "Earned an A, the highest-scoring project in the module.",
+          "Contributed the 3D design of the machine in SolidWorks.",
+          "Developed teamwork and prototype development skills through the project."
+        ]
+      },
+      internship: {
+        title: "Engineering Intern at DES",
+        summary: "Internship at the Department of Electrical Services (DES) / Jabatan Perkhidmatan Elektrik (JPE), May 2025 to July 2025. Assisted engineers at Gadong Power Stations 1 and 2 with technical and operational activities, and gained exposure to power generation and distribution systems.",
+        achievements: [
+          "Assisted engineers at Gadong Power Stations 1 and 2 with technical and operational activities.",
+          "Prepared and reviewed technical documentation, meeting minutes and reports.",
+          "Supported preventive and corrective maintenance activities.",
+          "Observed troubleshooting and maintenance procedures.",
+          "Gained exposure to power generation and distribution systems, including gas turbines and project meetings.",
+          "Completed rotations across 11 kV Distribution, the Distribution Network Control Centre (DNCC), GENSET, SCADA and Transmission.",
+          "Carried out cable testing with a megger during fault investigations at several main intake stations.",
+          "Observed SCADA panel tests and learned how remote monitoring covers the 66 kV and 11 kV networks.",
+          "Inspected 66 kV lattice towers and monopoles, and checked earthing resistance on tower sites.",
+          "Reviewed method statements and job hazard analysis for the Temburong substation project.",
+          "Visited gas-insulated switchgear, relay rooms and protection panels."
+        ]
+      }
+    };
+
+    const dialog = document.getElementById("project-dialog");
+
+    function fillList(id, items) {
+      const list = document.getElementById(id);
+      list.replaceChildren(...items.map(text => {
+        const li = document.createElement("li");
+        li.textContent = text;
+        return li;
+      }));
+    }
+
+    document.querySelectorAll(".details-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const p = projects[btn.dataset.project];
+        document.getElementById("dlg-title").textContent = p.title;
+        document.getElementById("dlg-summary").textContent = p.summary;
+        document.getElementById("dlg-tools").textContent = p.tools || "";
+        document.getElementById("dlg-tools").hidden = !p.tools;
+        document.getElementById("dlg-tools-head").hidden = !p.tools;
+        const list = document.getElementById("dlg-achievements");
+        list.replaceChildren(...p.achievements.map(text => {
+          const li = document.createElement("li");
+          li.textContent = text;
+          return li;
+        }));
+        const skillsBox = document.getElementById("dlg-skills");
+        skillsBox.hidden = !p.skills;
+        if (p.skills) {
+          fillList("dlg-tech", p.skills.technical);
+          fillList("dlg-prof", p.skills.professional);
+        }
+        dialog.showModal();
+      });
+    });
+
+    document.getElementById("close-dialog").addEventListener("click", () => dialog.close());
+    dialog.addEventListener("click", e => { if (e.target === dialog) dialog.close(); });
+  </script>
+
+</body>
+</html>
